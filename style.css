@@ -1,0 +1,249 @@
+/* FONTS & RESET */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #f0ede8;
+  color: #1a1a1a;
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+/* AUTH SCREEN */
+.auth-wrap {
+  max-width: 400px;
+  margin: 3rem auto;
+}
+
+.auth-card {
+  background: #ffffff;
+  border: 0.5px solid rgba(0,0,0,0.12);
+  border-radius: 12px;
+  padding: 2rem;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+  color: #0F6E56;
+  text-align: center;
+  margin-bottom: 0.25rem;
+}
+
+.tagline {
+  font-size: 13px;
+  color: #6b6b6b;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+/* AUTH TABS */
+.auth-tabs {
+  display: flex;
+  gap: 4px;
+  background: #f5f5f3;
+  border-radius: 8px;
+  padding: 3px;
+  margin-bottom: 1.25rem;
+}
+
+.auth-tab {
+  flex: 1;
+  padding: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #6b6b6b;
+  font-family: inherit;
+  transition: all 0.15s;
+}
+
+.auth-tab.active {
+  background: #ffffff;
+  color: #1a1a1a;
+  border: 0.5px solid rgba(0,0,0,0.12);
+}
+
+/* INPUTS */
+.input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 0.5px solid rgba(0,0,0,0.12);
+  border-radius: 8px;
+  font-size: 14px;
+  background: #f5f5f3;
+  color: #1a1a1a;
+  font-family: inherit;
+  margin-bottom: 0.75rem;
+}
+
+.input:focus {
+  outline: none;
+  border-color: #0F6E56;
+}
+
+/* BUTTONS */
+.btn-primary {
+  width: 100%;
+  padding: 10px;
+  background: #0F6E56;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  margin-bottom: 0.5rem;
+  transition: opacity 0.15s;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.btn-google {
+  width: 100%;
+  padding: 10px;
+  background: #f5f5f3;
+  color: #1a1a1a;
+  border: 0.5px solid rgba(0,0,0,0.12);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s;
+}
+
+.btn-google:hover {
+  background: #e8e8e6;
+}
+
+/* ERROR MESSAGE */
+.error-msg {
+  background: #FCEBEB;
+  color: #A32D2D;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  margin-bottom: 0.75rem;
+  display: none;
+}
+
+/* MAIN APP */
+.app {
+  max-width: 680px;
+  margin: 0 auto;
+  display: none;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border: 0.5px solid rgba(0,0,0,0.12);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.header-logo {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0F6E56;
+}
+
+.signout-btn {
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 0.5px solid rgba(0,0,0,0.12);
+  background: transparent;
+  cursor: pointer;
+  color: #6b6b6b;
+  font-family: inherit;
+}
+
+/* TABS */
+.tabs {
+  display: flex;
+  gap: 4px;
+  background: #f5f5f3;
+  border: 0.5px solid rgba(0,0,0,0.12);
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 1.5rem;
+}
+
+.tab {
+  flex: 1;
+  padding: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  border: none;
+  background: transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  color: #6b6b6b;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+
+.tab.active {
+  background: #ffffff;
+  color: #1a1a1a;
+  border: 0.5px solid rgba(0,0,0,0.12);
+}
+
+/* SECTIONS */
+.section {
+  display: none;
+}
+
+.section.active {
+  display: block;
+}
+
+/* CARD */
+.card {
+  background: #ffffff;
+  border: 0.5px solid rgba(0,0,0,0.12);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+/* QR CODE */
+.access-code {
+  font-family: monospace;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: #0F6E56;
+  text-align: center;
+  margin: 0.5rem 0 1rem;
+}
+
+/* SUCCESS MESSAGE */
+.success-msg {
+  background: #E1F5EE;
+  color: #0F6E56;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  display: none;
+  margin-top: 0.75rem;
+}

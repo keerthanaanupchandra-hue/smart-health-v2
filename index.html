@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Health</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- AUTH SCREEN -->
+  <div class="auth-wrap" id="authScreen">
+    <div class="auth-card">
+      <h1 class="logo">Smart Health</h1>
+      <p class="tagline">Your smart medical record, anywhere</p>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="signinTab" onclick="switchTab('signin')">Sign In</button>
+        <button class="auth-tab" id="signupTab" onclick="switchTab('signup')">Sign Up</button>
+      </div>
+
+      <div class="error-msg" id="authError"></div>
+
+      <input class="input" type="text" id="authName" placeholder="Full Name" style="display:none"/>
+      <input class="input" type="email" id="authEmail" placeholder="Email"/>
+      <input class="input" type="password" id="authPassword" placeholder="Password"/>
+
+      <button class="btn-primary" id="authBtn" onclick="doSignIn()">Sign In</button>
+      <button class="btn-google" onclick="doGoogleSignIn()">Continue with Google</button>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div class="app" id="mainApp">
+    <div class="header">
+      <div class="header-logo">Smart Health</div>
+      <button class="signout-btn" onclick="doSignOut()">Sign Out</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('profile', this)">My Profile</button>
+      <button class="tab" onclick="showTab('qr', this)">QR Code</button>
+      <button class="tab" onclick="showTab('scan', this)">Hospital Scan</button>
+      <button class="tab" onclick="showTab('edit', this)">Edit</button>
+    </div>
+
+    <!-- Profile Section -->
+    <div id="profile" class="section active">
+      <div class="card">
+        <h2 id="profileName">Loading...</h2>
+        <p id="profileSub"></p>
+        <p id="profileBlood"></p>
+        <p id="profileCode"></p>
+      </div>
+    </div>
+
+    <!-- QR Section -->
+    <div id="qr" class="section">
+      <div class="card">
+        <p>Show this to any hospital</p>
+        <div id="qrInner"></div>
+        <p id="qrCodeText" class="access-code"></p>
+        <button class="btn-primary" onclick="regenCode()">Regenerate Code</button>
+      </div>
+    </div>
+
+    <!-- Scan Section -->
+    <div id="scan" class="section">
+      <div class="card">
+        <h3>Hospital Portal</h3>
+        <input class="input" id="scanInput" placeholder="Enter patient access code"/>
+        <button class="btn-primary" onclick="lookupPatient()">Look Up Patient</button>
+        <div id="scanResult"></div>
+      </div>
+    </div>
+
+    <!-- Edit Section -->
+    <div id="edit" class="section">
+      <div class="card">
+        <h3>Edit Your Records</h3>
+        <input class="input" id="eName" placeholder="Full Name"/>
+        <input class="input" id="eAge" type="number" placeholder="Age"/>
+        <input class="input" id="ePhone" placeholder="Phone"/>
+        <input class="input" id="eBlood" placeholder="Blood Group (e.g. B+)"/>
+        <input class="input" id="eEmg" placeholder="Emergency Contact Name"/>
+        <input class="input" id="eCity" placeholder="City"/>
+        <button class="btn-primary" onclick="saveProfile()">Save to Cloud ☁️</button>
+        <p class="success-msg" id="saveMsg">Saved successfully!</p>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
